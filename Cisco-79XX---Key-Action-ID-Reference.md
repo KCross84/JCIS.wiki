@@ -1,7 +1,7 @@
 # About Cisco™ 79XX Key IDs
 The 7900 series line of telephones from Cisco™ includes a help or information button in the middle of the key cluster to the right of the telephone. When this key is pressed before another key, the telephone sends the ID back to the server (_Unity, Call Manager, or Asterisk_) to retrieve text from a help file, usually called TelecasterHelpText, and displays it across the status line of the telephone.
 
-This listing of Key and Action IDs are to assist you in changing existing features or scripting new ones using XML. You may view a listing of XML commands and functions as well as a description and example for each at [this link](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/8_5_1/xsi_dev_guide/xmlobjects.html#wp1083420), and for a listing of service and internal URIs [here](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/9-1-1/CUIP_BK_P82B3B16_00_phones-services-application-development-notes/CUIP_BK_P82B3B16_00_phones-services-application-development-notes_chapter_0101.html#CUIP_RF_P990FDC6_00)
+This listing of Key and Action IDs are to assist you in changing existing features or scripting new ones using XML. You may view a listing of XML commands and functions as well as a description and example for each at [this link](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/8_5_1/xsi_dev_guide/xmlobjects.html#wp1083420), and for a listing of service and internal URIs [here](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/9-1-1/CUIP_BK_P82B3B16_00_phones-services-application-development-notes/CUIP_BK_P82B3B16_00_phones-services-application-development-notes_chapter_0101.html#CUIP_RF_P990FDC6_00).
 
 ***
 
