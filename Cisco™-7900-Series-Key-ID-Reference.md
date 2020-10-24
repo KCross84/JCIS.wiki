@@ -1,16 +1,46 @@
-# About Cisco™ 79XX Key IDs
-The 7900 series line of telephones from Cisco™ includes a help or information button in the middle of the key cluster to the right of the telephone. When this key is pressed before another key, the telephone sends the ID back to the call manager to retrieve text from a help file, usually called "_TelecasterHelpText_", and displays it across the status line of the telephone.
+# About Cisco™ 7900 Series Key IDs
+Most of the 7900 series of phones from Cisco™ includes a help key in the middle of the function cluster to the right of the phone. When this key is pressed before another key or pressed alone followed by pausing for 3 seconds the phone sends the key ID back to a web server to retrieve text from a help file, usually called "_TelecasterHelpText_".
 
-This is a listing of IDs for all of the keys on the 79XX series of telephones so that you may script against them to provide for additional functionality. You can display helpful information about a key, function or feature like in the Cisco Call Manager platform or use the "Help" key like a shift or "feature key", essentially doubling the functionality of your telephone with a few lines of code!
+### HTTP URL with variables
+When the help key is pressed alone followed by a pause, the following is sent:
+
+```_GET /applications/info.php?locale=English_United_States&name=SEP1234567890AB&id=4003```
+
+#### Breaking It Down
+
+| URL part | Refers To |
+| :-- | :-- |
+| /applications/info.php? | The URL defined in your telephone's configuration "SEP-MAC" file for the "Phone information URL" |
+| locale=English_United_States | The locale defined in the telephone's "SEP-MAC" file |
+| name=SEP1234567890AB | The MAC address of the telephone that sent the key combination. |
+| id=4003 | The ID of the key pressed after help, or the ID of the help key itself, _4003_, if pressed alone. |
+
+This is a listing of IDs for all of the keys on the 7900 series of telephones to assist you if you decide to script against them to provide for additional functionality. You can display helpful information about a key, function or feature like the Cisco Call Manager platform or use the help key like a shift or "feature key" to double the functionality of each key on your telephone.
 
 ### Examples:
-* Pressing the "speaker" key by itself provides dialtone on, well--speakerphone. Pressing the help key **_and then_** the speaker key _could_ run a script allowing you to send a system-wide page.
 
-* Pressing the speed dial key for a particular contact dials their office number, while pressing the help key before pressing the speed dial key dials an alternate number for that contact.
+| Key of interest | Regular Function | When shifted with help, it could... |
+| :-- | :-- | :-- |
+| "Screen On" Key | Turns the screen on if asleep. (Turns off touch functionality if held down for 60s) | Turn the screen OFF manually. |
+| Speed Dial Key | Calls a pre-defined telephone number | Calls an alternate telephone number. |
+| Speaker Key | Initiates new call, switches current call audio to loudspeaker, or disconnects ongoing loudspeaker call. | Initiate system-wide page |
 
-This listing of Key and Action IDs are to assist you in changing existing features or scripting new ones using XML. You may view a listing of XML commands and functions as well as a description and example for each at [this link](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/8_5_1/xsi_dev_guide/xmlobjects.html#wp1083420), and for a listing of service and internal URIs [here](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/9-1-1/CUIP_BK_P82B3B16_00_phones-services-application-development-notes/CUIP_BK_P82B3B16_00_phones-services-application-development-notes_chapter_0101.html#CUIP_RF_P990FDC6_00).
+As you can see, the possibilities are endless.
+
+A listing of XML commands and functions as well as a description and example for each is available in the Cisco [XML Development Guide](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/8_5_1/xsi_dev_guide/xmlobjects.html#wp1083420), and a listing of service and internal URIs in Cisco's [Phone Services Application Development Notes](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/all_models/xsi/9-1-1/CUIP_BK_P82B3B16_00_phones-services-application-development-notes/CUIP_BK_P82B3B16_00_phones-services-application-development-notes_chapter_0101.html#CUIP_RF_P990FDC6_00).
 
 ***
+
+## 79XX Models without a discreet help key
+
+| Phone Type | Phone Model Number |
+| :-- | :-- |
+| Single-line Desk Sets | 7902, 7905, 7910, 7911, 7912 |
+| Cordless Wi-Fi Phones | 7920, 7921, 7925, 7926 |
+| Reception and Retail | 7931 |
+| Conference Phones | 7935, 7936, 7937 |
+
+Some 7900 model phones do not include a discreet help key, however, there is a "Help" entry in most of the service menus on these phones. While you cannot script against individual keys on these models, you can direct the user to a specific URL when "Help" is selected from the services menu. The ID sent to the web server for the "Help" menu entry is **4021.**
 
 ## Line Keys
 On the CP-7970G, CP-7971G, and CP-7975G there are a total of 8 lighted line, feature and/or speed dial keys to the right of the screen. The Key/Action ID for these keys _**when used as line keys**_ are:
@@ -63,6 +93,9 @@ _Note: The key ID remains the same regardless of the state of the line._
 | Dial | 2059 |
 | More | 8086 |
 
+## Keypad
+
+| Digit | Key ID |
 ## Function Cluster
 
 | Function Key | Key ID |
@@ -96,3 +129,5 @@ _Note: The key ID remains the same regardless of the state of the line._
 | Up and Down | 8087 |
 | Right | 8165 |
 | Left | 8164 |
+
+To be continued. KPC 10/24/20
